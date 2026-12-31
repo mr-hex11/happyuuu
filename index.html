@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شجرة رسائل موج ✨ رأس السنة 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #050914;
+      --bg-mid: #0c1528;
+      --gold: #f5c96b;
+      --gold-deep: #c98f28;
+      --gold-glow: rgba(245, 201, 107, 0.48);
+      --crimson: #a81c2e;
+      --crimson-bright: #e0364c;
+      --emerald: #195e43;
+      --cream: #fdf6e7;
+      --ink: #2b2118;
+      --text-main: #f8f3e8;
+      --text-muted: #b0bfd4;
+      --card-bg: rgba(13, 22, 42, 0.72);
+      --border-soft: rgba(245, 201, 107, 0.22);
+      --glass-highlight: rgba(255, 255, 255, 0.08);
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 50% 16%, rgba(25, 94, 67, 0.3) 0%, transparent 48%),
+        radial-gradient(circle at 86% 10%, rgba(245, 201, 107, 0.14) 0%, transparent 36%),
+        radial-gradient(circle at 14% 74%, rgba(168, 28, 46, 0.16) 0%, transparent 42%),
+        linear-gradient(180deg, #040812 0%, #0a1428 45%, #060e1a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    /* Ambient grain overlay for luxury tactile depth */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #lantern-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 32;
+      overflow: hidden;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 72px;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: rgba(8, 15, 30, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--glass-highlight);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--gold);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold);
+      animation: pulse-dot 2s infinite;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      background: rgba(245, 201, 107, 0.16);
+      border-color: rgba(245, 201, 107, 0.58);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, rgba(245, 201, 107, 0.3), rgba(201, 143, 40, 0.22));
+      border-color: var(--gold);
+      color: #ffe8a6;
+      box-shadow: 0 0 18px rgba(245, 201, 107, 0.18);
+    }
+
+    .pill-btn.gold-cta {
+      background: linear-gradient(135deg, #f8d47c, #d49422);
+      color: #1f1608;
+      border: none;
+      box-shadow: 0 6px 20px rgba(245, 201, 107, 0.36);
+    }
+
+    .pill-btn.gold-cta:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 8px 26px rgba(245, 201, 107, 0.52);
+    }
+
+    .kbd-hint {
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      opacity: 0.85;
+      direction: ltr;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(168, 28, 46, 0.26);
+      border: 1px solid rgba(245, 201, 107, 0.38);
+      color: #ffe8b0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      box-shadow: 0 0 24px rgba(168, 28, 46, 0.24);
+    }
+
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.24;
+      background: linear-gradient(180deg, #fff8de 0%, #f5c96b 55%, #cf8d22 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 8px 28px rgba(245, 201, 107, 0.2));
+    }
+
+    .hero-sub {
+      max-width: 670px;
+      margin: 0 auto 14px;
+      color: var(--text-muted);
+      font-size: clamp(0.96rem, 2.2vw, 1.1rem);
+    }
+
+    .hero-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .free-promise {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(25, 94, 67, 0.32);
+      border: 1px solid rgba(74, 222, 128, 0.34);
+      color: #bbf7d0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .interactive-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #dbe4f2;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    /* Spotlight Hover Effect for Pro Glass Cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(245, 201, 107, 0.14), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Interactive Tree Stage */
+    .tree-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      background: radial-gradient(circle at 55% 42%, rgba(25, 94, 67, 0.25), rgba(8, 14, 28, 0.84) 68%);
+      border: 1px solid var(--border-soft);
+      border-radius: 30px;
+      padding: 20px 14px 26px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.5), inset 0 1px 0 var(--glass-highlight);
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 880px) {
+      .tree-stage {
+        grid-template-columns: 1.16fr 0.84fr;
+        padding: 28px 30px;
+      }
+    }
+
+    .tree-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+    }
+
+    .tree-wrapper.decorate-mode {
+      cursor: crosshair;
+    }
+
+    .decorate-banner {
+      display: none;
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--gold);
+      color: #ffe8a6;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      z-index: 6;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .tree-wrapper.decorate-mode .decorate-banner {
+      display: block;
+    }
+
+    .tree-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.58));
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .tree-svg.is-dragging {
+      cursor: grabbing;
+    }
+
+    .tree-sway-hint {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: rgba(255, 232, 176, 0.85);
+      background: rgba(15, 25, 45, 0.55);
+      border: 1px dashed rgba(245, 201, 107, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    /* SVG Interactive Elements — outer g keeps SVG translate(), inner g animates! */
+    .tree-envelope-node {
+      cursor: pointer;
+    }
+
+    .tree-envelope-inner {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .tree-envelope-node:hover .tree-envelope-inner {
+      transform: scale(1.18);
+      filter: drop-shadow(0 0 12px rgba(245, 201, 107, 0.95));
+    }
+
+    .tree-envelope-node.vip-node .tree-envelope-inner {
+      animation: vip-bob 2.8s ease-in-out infinite;
+    }
+
+    .tree-envelope-node.vip-node:hover .tree-envelope-inner {
+      animation-play-state: paused;
+      transform: scale(1.2);
+    }
+
+    .ornament-ball {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: top center;
+      transition: filter 0.2s ease;
+    }
+
+    .ornament-ball:hover {
+      filter: brightness(1.28) drop-shadow(0 0 8px rgba(255, 232, 160, 0.9));
+    }
+
+    .ornament-ball.swinging {
+      animation: pendulum-swing 1.15s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    .gift-box-item {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+
+    .gift-box-item:hover {
+      filter: brightness(1.18) drop-shadow(0 0 10px rgba(245, 201, 107, 0.55));
+    }
+
+    .gift-box-item.popping {
+      animation: gift-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .twinkle { animation: twinkle-anim 2s ease-in-out infinite alternate; }
+    .twinkle-slow { animation: twinkle-anim 3.2s ease-in-out infinite alternate; }
+    .twinkle-fast { animation: twinkle-anim 1.25s ease-in-out infinite alternate; }
+
+    .lights-off .twinkle,
+    .lights-off .twinkle-slow,
+    .lights-off .twinkle-fast {
+      animation: none;
+      opacity: 0.14;
+      filter: none;
+    }
+
+    .star-glow {
+      cursor: pointer;
+      animation: star-pulse 2.4s ease-in-out infinite alternate;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .star-glow.supernova {
+      animation: star-supernova 0.9s ease-out;
+    }
+
+    /* Side Control Studio */
+    .tree-controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 16px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 201, 107, 0.15);
+      border-radius: 14px;
+      padding: 11px 6px;
+    }
+
+    .stat-num {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d99b26, #f5c96b, #fff2c2);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px rgba(245, 201, 107, 0.55);
+    }
+
+    /* Customizer Tabs */
+    .studio-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .studio-tab {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 6px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .studio-tab.active {
+      background: rgba(245, 201, 107, 0.18);
+      color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(245, 201, 107, 0.35);
+    }
+
+    .studio-pane {
+      display: none;
+    }
+
+    .studio-pane.active {
+      display: block;
+      animation: fade-in 0.22s ease;
+    }
+
+    .light-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid #fff5d6;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(245, 201, 107, 0.65);
+    }
+
+    .decorate-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mini-swatches {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .mini-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .mini-dot.selected {
+      border-color: #fff;
+      transform: scale(1.18);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .big-btn {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .big-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(245, 201, 107, 0.16);
+      border-color: var(--gold);
+    }
+
+    .big-btn.primary {
+      background: linear-gradient(135deg, #f8d47c, #cf8f24);
+      color: #1d1407;
+      border: none;
+      box-shadow: 0 8px 24px rgba(245, 201, 107, 0.32);
+    }
+
+    .big-btn.crimson {
+      background: linear-gradient(135deg, #b91c32, #821122);
+      color: #fff6e8;
+      border: 1px solid rgba(255, 210, 140, 0.35);
+    }
+
+    /* Featured Hex Message */
+    .featured-zone {
+      margin-bottom: 34px;
+    }
+
+    .featured-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffe8b0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: rgba(245, 201, 107, 0.14);
+      border: 1px solid rgba(245, 201, 107, 0.45);
+      padding: 5px 15px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    /* Messages Toolbar (Search + Filters + View Mode) */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.65rem, 3.5vw, 2.25rem);
+      color: var(--gold);
+    }
+
+    .section-head p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .messages-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(10, 18, 34, 0.65);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 10px 12px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .search-box {
+      flex: 1 1 210px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 201, 107, 0.22);
+      background: rgba(5, 10, 20, 0.72);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 201, 107, 0.16);
+    }
+
+    .filters, .view-switch {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Envelope Cards & 3D Tilt */
+    .envelope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+      gap: 22px;
+      margin-bottom: 44px;
+    }
+
+    .env-card {
+      position: relative;
+      cursor: pointer;
+      perspective: 1000px;
+      transition: transform 0.22s ease-out;
+      will-change: transform;
+    }
+
+    .env-card.featured {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .envelope-body {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      transition: box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .env-card.featured .envelope-body {
+      aspect-ratio: 16 / 8.8;
+      border: 2px solid var(--gold);
+      box-shadow: 0 22px 54px rgba(245, 201, 107, 0.24), 0 0 0 1px rgba(245, 201, 107, 0.35);
+    }
+
+    .env-card:hover .envelope-body {
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), 0 0 26px rgba(245, 201, 107, 0.28);
+    }
+
+    .theme-cream .envelope-body { background: linear-gradient(155deg, #f9efd7 0%, #ead8b2 100%); color: #2f2318; }
+    .theme-crimson .envelope-body { background: linear-gradient(155deg, #9f1b2e 0%, #630d19 100%); color: #fff3df; }
+    .theme-emerald .envelope-body { background: linear-gradient(155deg, #1a5c44 0%, #0e3829 100%); color: #f3f7f2; }
+    .theme-navy .envelope-body { background: linear-gradient(155deg, #1c2e54 0%, #0f1b33 100%); color: #f5efe2; }
+    .theme-gold .envelope-body { background: linear-gradient(145deg, #543712 0%, #2b1a07 48%, #422a0b 100%); color: #fff0c4; }
+
+    .env-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      z-index: 2;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: top center;
+    }
+
+    .theme-cream .env-flap-top { background: linear-gradient(180deg, #fffaf0, #e8d2a7); }
+    .theme-crimson .env-flap-top { background: linear-gradient(180deg, #c6273f, #7e1121); }
+    .theme-emerald .env-flap-top { background: linear-gradient(180deg, #257a5b, #124432); }
+    .theme-navy .env-flap-top { background: linear-gradient(180deg, #294378, #14223f); }
+    .theme-gold .env-flap-top { background: linear-gradient(180deg, #875b1c, #3f2709); }
+
+    .env-card:hover .env-flap-top {
+      transform: rotateX(26deg);
+    }
+
+    .env-fold-left, .env-fold-right {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .env-fold-left { clip-path: polygon(0 0, 52% 54%, 0 100%); background: rgba(0, 0, 0, 0.08); }
+    .env-fold-right { clip-path: polygon(100% 0, 48% 54%, 100% 100%); background: rgba(255, 255, 255, 0.05); }
+
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.28rem;
+      font-weight: 800;
+      background: radial-gradient(circle at 35% 30%, #e04658, #991324 72%, #630815 100%);
+      color: #ffe8b8;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.48), inset 0 2px 4px rgba(255, 210, 210, 0.35);
+      border: 2px solid rgba(255, 224, 150, 0.38);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .env-card.featured .wax-seal {
+      width: 62px;
+      height: 62px;
+      font-size: 1.5rem;
+      background: radial-gradient(circle at 35% 30%, #ffe69c, #d4921e 72%, #8a5607 100%);
+      color: #2c1a04;
+      border: 2px solid rgba(255, 245, 210, 0.8);
+      box-shadow: 0 8px 26px rgba(245, 201, 107, 0.58), inset 0 2px 5px rgba(255, 255, 255, 0.6);
+    }
+
+    .env-card:hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .env-meta {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .env-sender {
+      font-weight: 800;
+      font-size: 1rem;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .env-card.featured .env-sender {
+      font-size: 1.24rem;
+      color: #ffe8a6;
+    }
+
+    .env-hint { font-size: 0.75rem; opacity: 0.85; font-weight: 600; }
+
+    .env-status-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      white-space: nowrap;
+    }
+
+    .env-card.opened .env-status-pill {
+      background: rgba(25, 135, 84, 0.45);
+      border-color: rgba(134, 239, 172, 0.45);
+      color: #dcfce7;
+    }
+
+    .env-stamp {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border: 1px dashed currentColor;
+      border-radius: 4px;
+      opacity: 0.78;
+      background: rgba(0, 0, 0, 0.14);
+    }
+
+    .env-fav-indicator {
+      position: absolute;
+      top: 11px;
+      right: 12px;
+      z-index: 3;
+      font-size: 0.95rem;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    }
+
+    /* Interactive 3D Deck / Carousel View */
+    .deck-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 44px;
+      padding: 18px 0;
+    }
+
+    .deck-view.active {
+      display: flex;
+    }
+
+    .envelope-grid.hidden-view {
+      display: none;
+    }
+
+    .deck-stage {
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .deck-counter {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 64px;
+      text-align: center;
+    }
+
+    /* Wish Lantern Section */
+    .wish-section {
+      background: linear-gradient(145deg, rgba(16, 26, 48, 0.84), rgba(10, 28, 25, 0.8));
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wish-section h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .wish-section p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+
+    .wish-form {
+      display: flex;
+      gap: 10px;
+      max-width: 560px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .wish-input {
+      flex: 1 1 260px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: rgba(6, 11, 22, 0.75);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .wish-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 201, 107, 0.18);
+    }
+
+    .floating-wishes-log {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .wish-chip {
+      font-size: 0.82rem;
+      background: rgba(245, 201, 107, 0.12);
+      border: 1px solid rgba(245, 201, 107, 0.3);
+      color: #ffe8b0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wish-chip:hover {
+      background: rgba(245, 201, 107, 0.26);
+      transform: translateY(-2px);
+    }
+
+    .flying-lantern {
+      position: fixed;
+      bottom: -50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #ffe8a6;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-shadow: 0 0 12px rgba(245, 201, 107, 0.9);
+      animation: float-up 7.2s ease-in forwards;
+      pointer-events: none;
+      max-width: 220px;
+      text-align: center;
+    }
+
+    .lantern-orb {
+      width: 34px;
+      height: 44px;
+      border-radius: 14px 14px 8px 8px;
+      background: radial-gradient(circle at 50% 45%, #fff9db 0%, #f5c96b 48%, #d97706 100%);
+      box-shadow: 0 0 28px rgba(245, 201, 107, 0.85), 0 0 60px rgba(217, 119, 6, 0.45);
+      border: 1px solid rgba(255, 245, 200, 0.72);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      padding-top: 16px;
+      border-top: 1px solid rgba(245, 201, 107, 0.14);
+    }
+
+    .footer strong { color: var(--gold); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 15, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fade-in 0.24s ease;
+    }
+
+    .letter-stage {
+      width: 100%;
+      max-width: 610px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin: auto;
+    }
+
+    .env-anim-box {
+      width: 240px;
+      height: 150px;
+      position: relative;
+      perspective: 900px;
+      transition: all 0.55s ease;
+    }
+
+    .env-anim-box.minimized {
+      transform: scale(0.72) translateY(8px);
+      opacity: 0.88;
+      margin-bottom: -18px;
+    }
+
+    .anim-env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #6e1220, #3f0912);
+      border: 1px solid rgba(245, 201, 107, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .anim-env-back.vip-back {
+      background: linear-gradient(145deg, #704910, #382205);
+      border: 2px solid var(--gold);
+    }
+
+    .anim-env-paper-peek {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 112px;
+      background: var(--cream);
+      border-radius: 8px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .env-anim-box.opening .anim-env-paper-peek {
+      transform: translateY(-48px);
+    }
+
+    .anim-env-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      background: linear-gradient(160deg, #9c1c2e, #660e1b);
+      z-index: 3;
+    }
+
+    .anim-env-front.vip-front { background: linear-gradient(160deg, #9e6a1d, #4f3107); }
+
+    .anim-env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(180deg, #c1253c, #7f1221);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+    }
+
+    .anim-env-flap.vip-flap { background: linear-gradient(180deg, #d89b32, #6f480e); }
+    .env-anim-box.opening .anim-env-flap { transform: rotateX(180deg); z-index: 1; }
+
+    .anim-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffdf8c, #d4921e);
+      color: #2b1a04;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      z-index: 5;
+      transition: all 0.35s ease;
+    }
+
+    .env-anim-box.opening .anim-seal {
+      transform: translate(-50%, -50%) scale(0) rotate(35deg);
+      opacity: 0;
+    }
+
+    .parchment-card {
+      width: 100%;
+      background:
+        radial-gradient(circle at top right, rgba(245, 201, 107, 0.22), transparent 45%),
+        linear-gradient(180deg, #fffaf0 0%, #f7ebd2 100%);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 26px 24px 20px;
+      border: 2px solid #d4af64;
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.68);
+      position: relative;
+      opacity: 0;
+      transform: translateY(28px) scale(0.95);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .parchment-card.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+    .parchment-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed rgba(139, 98, 42, 0.35);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .parchment-from { font-weight: 800; font-size: 1.15rem; color: #6c1824; }
+    .parchment-date { font-size: 0.78rem; color: #7c6244; font-weight: 600; }
+
+    .parchment-body {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.16rem, 2.7vw, 1.38rem);
+      line-height: 1.95;
+      color: #2b2016;
+      white-space: pre-line;
+      margin-bottom: 14px;
+      min-height: 92px;
+      cursor: pointer;
+    }
+
+    .parchment-sign {
+      text-align: left;
+      font-family: 'Amiri', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #8c5a14;
+      margin-bottom: 14px;
+    }
+
+    .modal-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(108, 24, 36, 0.22);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: #9f1b2e;
+    }
+
+    .parchment-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(139, 98, 42, 0.28);
+    }
+
+    .p-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(108, 24, 36, 0.24);
+      background: rgba(108, 24, 36, 0.08);
+      color: #5c1620;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .p-btn:hover { background: rgba(108, 24, 36, 0.16); }
+    .p-btn.liked { background: #b91c32; color: #fff; border-color: #b91c32; }
+
+    .close-x {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(108, 24, 36, 0.22);
+      background: rgba(255, 255, 255, 0.68);
+      color: #4a151d;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Command Palette Modal */
+    .cmd-card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(11, 20, 38, 0.96);
+      border: 1px solid rgba(245, 201, 107, 0.48);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+      margin: auto;
+    }
+
+    .cmd-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(245, 201, 107, 0.2);
+    }
+
+    .cmd-input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .cmd-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .cmd-item {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.16s ease;
+    }
+
+    .cmd-item:hover {
+      background: rgba(245, 201, 107, 0.15);
+      color: #ffe8a6;
+    }
+
+    .cmd-item small {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    /* Compose Modal */
+    .compose-card {
+      width: 100%;
+      max-width: 500px;
+      background: #0f1a30;
+      border: 1px solid rgba(245, 201, 107, 0.45);
+      border-radius: 22px;
+      padding: 24px 20px;
+      color: var(--text-main);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
+      position: relative;
+      margin: auto;
+    }
+
+    .compose-card h3 { font-family: 'Amiri', serif; font-size: 1.65rem; color: var(--gold); margin-bottom: 6px; }
+    .compose-sub { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 700; color: #ffe8b0; margin-bottom: 6px; }
+    .field input, .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 201, 107, 0.25);
+      background: rgba(6, 11, 22, 0.72);
+      color: var(--text-main);
+      outline: none;
+    }
+    .field textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+    .field input:focus, .field textarea:focus { border-color: var(--gold); }
+
+    .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+    .swatch-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .swatch-btn.selected { border-color: #fff; transform: scale(1.14); box-shadow: 0 0 14px var(--gold-glow); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(12, 22, 42, 0.96);
+      color: #ffe8b0;
+      border: 1px solid rgba(245, 201, 107, 0.58);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 95;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @keyframes pulse-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.38); opacity: 0.6; } }
+    @keyframes twinkle-anim { 0% { opacity: 0.32; } 100% { opacity: 1; filter: drop-shadow(0 0 7px currentColor); } }
+    @keyframes star-pulse {
+      0% { transform: scale(0.95) rotate(-3deg); filter: drop-shadow(0 0 14px rgba(245, 201, 107, 0.78)); }
+      100% { transform: scale(1.07) rotate(3deg); filter: drop-shadow(0 0 28px rgba(255, 224, 130, 1)); }
+    }
+    @keyframes star-supernova {
+      0% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 20px #fff); }
+      45% { transform: scale(1.42) rotate(36deg); filter: drop-shadow(0 0 46px #ffe8a6); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes vip-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes pendulum-swing {
+      0% { transform: rotate(0deg); }
+      18% { transform: rotate(24deg); }
+      40% { transform: rotate(-18deg); }
+      62% { transform: rotate(12deg); }
+      82% { transform: rotate(-6deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes gift-pop {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.12, 0.86); }
+      65% { transform: scale(0.95, 1.12); }
+      100% { transform: scale(1, 1); }
+    }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes float-up {
+      0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateY(-52vh) translateX(22px) scale(1); opacity: 0.96; }
+      100% { transform: translateY(-112vh) translateX(-18px) scale(0.85); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div id="lantern-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Sticky Pro Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>شجرة موج • 2027</span>
+      </div>
+      <nav class="topbar-actions" aria-label="إجراءات سريعة">
+        <button class="pill-btn" id="btn-cmd" type="button" title="لوحة الأوامر السريعة">
+          <span>⌘ بحث سريع</span>
+          <span class="kbd-hint">Ctrl+K</span>
+        </button>
+        <button class="pill-btn" id="btn-sound" type="button">🔇 الصوت</button>
+        <button class="pill-btn" id="btn-fireworks" type="button">🎆 ألعاب نارية</button>
+        <button class="pill-btn gold-cta" id="btn-open-compose" type="button">✉️ علّق رسالة</button>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="date-badge">
+        <span>✨ رأس السنة الجديدة</span>
+        <span>•</span>
+        <span id="live-clock">1/1/2027</span>
+      </div>
+      <h1>سنة جديدة سعيدة يا موج</h1>
+      <p class="hero-sub">
+        كل رسالة هنا محفوظة داخل ظرف مختوم ومعلّقة على شجرة تفاعلية حية. اضغطي على الظروف، اعزفي على كرات الزينة، أو افتحي الهدايا تحت الشجرة.
+      </p>
+      <div class="hero-pills">
+        <div class="free-promise">✓ مجاني 100% للأبد — بلا أي ابتزاز أو رسائل مقفولة!</div>
+        <div class="interactive-tip">✨ اضغطي بأي مكان بالسماء لإطلاق شرارة</div>
+      </div>
+    </section>
+
+    <!-- Interactive Tree Stage -->
+    <section class="tree-stage spotlight-card" id="tree-stage" aria-label="شجرة الكريسمس التفاعلية">
+      <div class="tree-wrapper" id="tree-wrapper">
+        <div class="decorate-banner">اضغطي على أغصان الشجرة لتعليق زينة جديدة ✨</div>
+        <svg class="tree-svg" id="tree-svg" viewBox="0 0 500 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شجرة كريسمس مزينة بالكامل وعليها ظروف الرسائل">
+          <defs>
+            <linearGradient id="pine-grad-1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2e996f"/>
+              <stop offset="100%" stop-color="#114533"/>
+            </linearGradient>
+            <linearGradient id="pine-grad-2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#237a57"/>
+              <stop offset="100%" stop-color="#0d3829"/>
+            </linearGradient>
+            <linearGradient id="pine-grad-3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1c6648"/>
+              <stop offset="100%" stop-color="#09291d"/>
+            </linearGradient>
+            <linearGradient id="trunk-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4a2e16"/>
+              <stop offset="50%" stop-color="#6e4522"/>
+              <stop offset="100%" stop-color="#3b2310"/>
+            </linearGradient>
+            <radialGradient id="star-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff8d6"/>
+              <stop offset="55%" stop-color="#f5c96b"/>
+              <stop offset="100%" stop-color="#c98014"/>
+            </radialGradient>
+            <radialGradient id="ground-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(245,201,107,0.36)"/>
+              <stop offset="100%" stop-color="rgba(245,201,107,0)"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Floor Snow & Glow -->
+          <ellipse cx="250" cy="518" rx="198" ry="44" fill="url(#ground-glow)"/>
+          <ellipse cx="250" cy="520" rx="170" ry="26" fill="rgba(235,244,255,0.12)"/>
+
+          <!-- Trunk -->
+          <rect x="228" y="458" width="44" height="58" rx="6" fill="url(#trunk-grad)"/>
+
+          <!-- Flexible Spring-Physics Tree Rig (pivots from base of trunk!) -->
+          <g id="tree-sway-rig">
+          <!-- Tree Tiers -->
+          <g id="tree-canopy">
+            <path d="M250 285 C205 345, 130 415, 76 462 C155 480, 345 480, 424 462 C370 415, 295 345, 250 285 Z" fill="url(#pine-grad-3)"/>
+            <path d="M78 460 Q122 452 156 468 Q202 456 250 471 Q298 456 344 468 Q382 452 422 460" fill="none" stroke="rgba(235,245,255,0.45)" stroke-width="5" stroke-linecap="round"/>
+
+            <path d="M250 212 C210 268, 146 332, 102 376 C172 394, 328 394, 398 376 C354 332, 290 268, 250 212 Z" fill="url(#pine-grad-2)"/>
+            <path d="M106 374 Q148 366 182 382 Q220 370 250 385 Q286 370 318 382 Q352 366 394 374" fill="none" stroke="rgba(235,245,255,0.42)" stroke-width="4.5" stroke-linecap="round"/>
+
+            <path d="M250 142 C215 194, 168 250, 130 292 C190 308, 310 308, 370 292 C332 250, 285 194, 250 142 Z" fill="url(#pine-grad-1)"/>
+            <path d="M134 290 Q176 284 210 296 Q250 288 290 296 Q326 284 366 290" fill="none" stroke="rgba(235,245,255,0.42)" stroke-width="4" stroke-linecap="round"/>
+
+            <path d="M250 76 C222 122, 192 168, 164 206 C206 218, 294 218, 336 206 C308 168, 278 122, 250 76 Z" fill="url(#pine-grad-1)"/>
+            <path d="M168 205 Q208 198 250 210 Q292 198 332 205" fill="none" stroke="rgba(235,245,255,0.45)" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Golden Garlands -->
+          <path d="M174 196 Q250 228 326 196" fill="none" stroke="#f5c96b" stroke-width="3" stroke-dasharray="6 4" opacity="0.82"/>
+          <path d="M140 278 Q250 322 360 278" fill="none" stroke="#f5c96b" stroke-width="3.5" stroke-dasharray="7 5" opacity="0.82"/>
+          <path d="M112 362 Q250 412 388 362" fill="none" stroke="#f5c96b" stroke-width="4" stroke-dasharray="8 5" opacity="0.82"/>
+          <path d="M88 446 Q250 492 412 446" fill="none" stroke="#f5c96b" stroke-width="4" stroke-dasharray="9 6" opacity="0.78"/>
+
+          <!-- Dynamic Lights Layer -->
+          <g id="tree-lights-layer"></g>
+
+          <!-- Musical Interactive Ornaments (Click to swing & play notes!) -->
+          <g id="tree-ornaments">
+            <circle class="ornament-ball" data-note="523.25" cx="204" cy="176" r="8.5" fill="#d62d43" stroke="#ffdf8c" stroke-width="1.3"/>
+            <circle class="ornament-ball" data-note="587.33" cx="294" cy="184" r="7.5" fill="#f5c96b"/>
+            <circle class="ornament-ball" data-note="659.25" cx="176" cy="254" r="10" fill="#f5c96b"/>
+            <circle class="ornament-ball" data-note="698.46" cx="322" cy="252" r="9.5" fill="#d62d43" stroke="#ffe7a8" stroke-width="1.3"/>
+            <circle class="ornament-ball" data-note="783.99" cx="246" cy="264" r="8.5" fill="#60a5fa" opacity="0.95"/>
+            <circle class="ornament-ball" data-note="880.00" cx="146" cy="340" r="11" fill="#d62d43" stroke="#ffe7a8" stroke-width="1.4"/>
+            <circle class="ornament-ball" data-note="987.77" cx="348" cy="336" r="10.5" fill="#f5c96b"/>
+            <circle class="ornament-ball" data-note="1046.50" cx="212" cy="354" r="9" fill="#f5c96b"/>
+            <circle class="ornament-ball" data-note="783.99" cx="294" cy="352" r="9" fill="#e11d48"/>
+            <circle class="ornament-ball" data-note="659.25" cx="122" cy="426" r="11.5" fill="#f5c96b"/>
+            <circle class="ornament-ball" data-note="587.33" cx="378" cy="428" r="11.5" fill="#d62d43" stroke="#ffe7a8" stroke-width="1.4"/>
+            <circle class="ornament-ball" data-note="523.25" cx="192" cy="442" r="10" fill="#38bdf8" opacity="0.95"/>
+            <circle class="ornament-ball" data-note="698.46" cx="316" cy="440" r="10" fill="#f5c96b"/>
+          </g>
+
+          <!-- User Custom Decor Layer -->
+          <g id="custom-decor-layer"></g>
+
+          <!-- Radiant Top Star (Click for Golden Supernova!) -->
+          <g class="star-glow" id="tree-star" role="button" tabindex="0" aria-label="اضغطي على النجمة لإطلاق الألعاب النارية">
+            <polygon points="250,24 261,50 289,52 267,69 275,96 250,81 225,96 233,69 211,52 239,50" fill="url(#star-grad)" stroke="#fff7d1" stroke-width="1.5"/>
+            <circle cx="250" cy="61" r="7" fill="#fffdf0"/>
+          </g>
+
+          <!-- Dynamic Hanging Envelopes Layer -->
+          <g id="tree-envelopes-layer"></g>
+          </g>
+
+          <!-- Interactive Gift Boxes (grounded on floor beneath swaying tree!) -->
+          <g id="gift-boxes">
+            <g class="gift-box-item" data-gift="0" role="button" tabindex="0" aria-label="افتحي الهدية الحمراء">
+              <rect x="116" y="484" width="54" height="40" rx="5" fill="#a81c2e" stroke="#f5c96b" stroke-width="1.4"/>
+              <rect x="138" y="484" width="10" height="40" fill="#f5c96b"/>
+              <rect x="116" y="499" width="54" height="8" fill="#f5c96b"/>
+            </g>
+            <g class="gift-box-item" data-gift="1" role="button" tabindex="0" aria-label="افتحي الهدية الزرقاء">
+              <rect x="316" y="476" width="62" height="48" rx="6" fill="#1b4d7a" stroke="#f5c96b" stroke-width="1.4"/>
+              <rect x="342" y="476" width="10" height="48" fill="#f5c96b"/>
+              <rect x="316" y="496" width="62" height="8" fill="#f5c96b"/>
+            </g>
+            <g class="gift-box-item" data-gift="2" role="button" tabindex="0" aria-label="افتحي الهدية الخضراء">
+              <rect x="180" y="494" width="44" height="34" rx="5" fill="#1f6e4e" stroke="#ffe29a" stroke-width="1.2"/>
+              <rect x="198" y="494" width="8" height="34" fill="#ffe29a"/>
+            </g>
+            <g class="gift-box-item" data-gift="3" role="button" tabindex="0" aria-label="افتحي الهدية الذهبية">
+              <rect x="272" y="492" width="40" height="34" rx="5" fill="#d99b26" stroke="#fff2c9" stroke-width="1.2"/>
+              <rect x="288" y="492" width="8" height="34" fill="#9b1c2c"/>
+            </g>
+          </g>
+        </svg>
+        <div style="text-align:center;">
+          <span class="tree-sway-hint">👆 المس أو اسحب الشجرة لتتمايل ويتساقط الثلج!</span>
+        </div>
+      </div>
+
+      <!-- Pro Interactive Studio Panel -->
+      <div class="tree-controls-panel">
+        <div class="glass-card spotlight-card">
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-num" id="stat-total">0</div>
+              <div class="stat-label">إجمالي الظروف</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="stat-opened">0</div>
+              <div class="stat-label">مقروءة</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" style="color:#4ade80;">0$</div>
+              <div class="stat-label">السعر للأبد</div>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>تقدّم فتح الظروف</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Tree Studio Tabs -->
+        <div class="glass-card spotlight-card">
+          <div class="studio-tabs" role="tablist">
+            <button class="studio-tab active" type="button" data-studio="lights">💡 الأضواء</button>
+            <button class="studio-tab" type="button" data-studio="snow">❄️ الثلج</button>
+            <button class="studio-tab" type="button" data-studio="decor">🎨 زينة الشجرة</button>
+          </div>
+
+          <div class="studio-pane active" id="pane-lights">
+            <div class="light-modes" role="group" aria-label="أنماط إضاءة الشجرة">
+              <button class="pill-btn active" type="button" data-mode="warm">دافئ ذهبي</button>
+              <button class="pill-btn" type="button" data-mode="festive">ملوّن احتفالي</button>
+              <button class="pill-btn" type="button" data-mode="ice">سحر الثلج</button>
+              <button class="pill-btn" type="button" data-mode="neon">نيون أرجواني</button>
+              <button class="pill-btn" type="button" data-mode="off">إطفاء</button>
+            </div>
+          </div>
+
+          <div class="studio-pane" id="pane-snow">
+            <div class="slider-row">
+              <label for="snow-slider"><span>شدة تساقط الثلوج</span><span id="snow-val">متوسط</span></label>
+              <input id="snow-slider" type="range" min="15" max="150" value="65" />
+            </div>
+            <div class="slider-row">
+              <label for="wind-slider"><span>حركة الرياح</span><span id="wind-val">هادئة</span></label>
+              <input id="wind-slider" type="range" min="-20" max="20" value="4" />
+            </div>
+          </div>
+
+          <div class="studio-pane" id="pane-decor">
+            <div class="decorate-tools">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span style="font-size:0.82rem; color:var(--text-muted);">اختاري اللون وفعّلي التزيين:</span>
+                <button class="pill-btn" id="btn-toggle-decorate" type="button">➕ تزيين</button>
+              </div>
+              <div class="mini-swatches" id="decor-colors">
+                <button type="button" class="mini-dot selected" data-color="#f5c96b" style="background:#f5c96b;" title="ذهبي"></button>
+                <button type="button" class="mini-dot" data-color="#e11d48" style="background:#e11d48;" title="أحمر"></button>
+                <button type="button" class="mini-dot" data-color="#38bdf8" style="background:#38bdf8;" title="سماوي"></button>
+                <button type="button" class="mini-dot" data-color="#c084fc" style="background:#c084fc;" title="أرجواني"></button>
+                <button type="button" class="mini-dot" data-color="#4ade80" style="background:#4ade80;" title="زمردي"></button>
+                <button type="button" class="pill-btn" id="btn-clear-decor" style="margin-right:auto; font-size:0.75rem; padding:4px 10px;">مسح المضاف</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card action-stack spotlight-card">
+          <button class="big-btn primary" type="button" id="btn-open-hex">
+            <span>👑</span>
+            <span>افتحي رسالة هيكس الأولى</span>
+          </button>
+          <button class="big-btn crimson" type="button" id="btn-open-random">
+            <span>🎲</span>
+            <span>افتحي ظرفاً عشوائياً</span>
+          </button>
+          <button class="big-btn" type="button" id="btn-shake-tree">
+            <span>🌿</span>
+            <span>هزّي الشجرة وانثري الثلج</span>
+          </button>
+          <button class="big-btn" type="button" id="btn-add-from-panel">
+            <span>✍️</span>
+            <span>اكتب رسالة وعلّقها بالشجرة</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Top Message: Hex -->
+    <section class="featured-zone" id="messages-section" aria-label="رسالة هيكس">
+      <div style="text-align:center;">
+        <div class="featured-label">👑 أعلى رسالة على الشجرة • من هيكس</div>
+      </div>
+      <div id="hex-envelope-container"></div>
+    </section>
+
+    <!-- All Envelopes Gallery & Interactive Deck -->
+    <section aria-label="باقي ظروف الرسائل">
+      <div class="section-head">
+        <div>
+          <h2>باقي ظروف الرسائل</h2>
+          <p>ابحثي، صفّي، أو بدّلي بين عرض الشبكة ومنصة التصفح الفردية.</p>
+        </div>
+      </div>
+
+      <div class="messages-toolbar">
+        <div class="search-box">
+          <input id="search-input" type="text" placeholder="ابحثي باسم المرسل أو كلمة داخل الرسالة..." />
+        </div>
+        <div class="filters" role="group" aria-label="تصفية الرسائل">
+          <button class="pill-btn active" type="button" data-filter="all">الكل</button>
+          <button class="pill-btn" type="button" data-filter="unread">مغلقة</button>
+          <button class="pill-btn" type="button" data-filter="opened">مقروءة</button>
+          <button class="pill-btn" type="button" data-filter="fav">المفضلة ❤️</button>
+        </div>
+        <div class="view-switch" role="group" aria-label="طريقة العرض">
+          <button class="pill-btn active" type="button" data-view="grid">⊞ شبكة</button>
+          <button class="pill-btn" type="button" data-view="deck">🎴 منصة</button>
+        </div>
+      </div>
+
+      <div class="envelope-grid" id="envelope-grid"></div>
+
+      <div class="deck-view" id="deck-view">
+        <div class="deck-stage" id="deck-stage"></div>
+        <div class="deck-controls">
+          <button class="pill-btn" type="button" id="deck-prev">السابق →</button>
+          <span class="deck-counter" id="deck-counter">1 / 1</span>
+          <button class="pill-btn" type="button" id="deck-next">← التالي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Wishing Lanterns -->
+    <section class="wish-section spotlight-card" aria-label="أمنية موج لسنة 2027">
+      <h2>أطلقي أمنية للسماء يا موج 🏮</h2>
+      <p>اكتبي أمنية تتمنينها في 2027، أو اضغطي على أي أمنية سابقة لإعادة إطلاق فانوسها نحو النجوم.</p>
+      <form class="wish-form" id="wish-form">
+        <input class="wish-input" id="wish-input" type="text" maxlength="90" placeholder="مثلاً: سنة هادئة ومليئة بالضحك..." />
+        <button class="pill-btn gold-cta" type="submit" style="padding:12px 22px; font-size:0.95rem;">أطلقي الفانوس ✨</button>
+      </form>
+      <div class="floating-wishes-log" id="wishes-log"></div>
+    </section>
+
+    <footer class="footer">
+      صُمّم هذا الموقع خصيصاً لـ <strong>موج</strong> بمناسبة رأس السنة <strong>2027</strong> • فكرة وتصميم: <strong>هيكس وصديقه كلود</strong> ✨
+      <div style="margin-top:10px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <button class="pill-btn" id="btn-export-backup" type="button" style="font-size:0.78rem; padding:5px 12px;">💾 حفظ نسخة من الرسائل</button>
+        <button class="pill-btn" id="btn-open-all-read" type="button" style="font-size:0.78rem; padding:5px 12px;">📜 عرض قائمة سريعة (Ctrl+K)</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Letter Reveal Modal -->
+  <div class="modal-backdrop" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="modal-sender">
+    <div class="letter-stage">
+      <div class="env-anim-box" id="env-anim-box">
+        <div class="anim-env-back" id="anim-env-back"></div>
+        <div class="anim-env-paper-peek"></div>
+        <div class="anim-env-front" id="anim-env-front"></div>
+        <div class="anim-env-flap" id="anim-env-flap"></div>
+        <div class="anim-seal" id="anim-seal">✨</div>
+      </div>
+
+      <article class="parchment-card" id="parchment-card">
+        <button class="close-x" type="button" id="btn-close-letter" aria-label="إغلاق الرسالة">×</button>
+        <div class="parchment-header">
+          <div class="parchment-from" id="modal-sender">من: هيكس</div>
+          <div class="parchment-date" id="modal-date">1/1/2027</div>
+        </div>
+        <div class="parchment-body" id="modal-body" title="انقري لإظهار النص فوراً"></div>
+        <div class="parchment-sign" id="modal-sign"></div>
+        <div class="modal-dots" id="modal-dots"></div>
+        <div class="parchment-actions">
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <button class="p-btn" type="button" id="btn-like-letter">🤍 <span id="like-count">0</span></button>
+            <button class="p-btn" type="button" id="btn-copy-letter">📋 نسخ</button>
+            <button class="p-btn" type="button" id="btn-prev-letter">→ السابق</button>
+            <button class="p-btn" type="button" id="btn-next-letter">التالي ←</button>
+          </div>
+          <button class="p-btn" type="button" id="btn-close-bottom">العودة للشجرة 🎄</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Compose New Envelope Modal -->
+  <div class="modal-backdrop" id="compose-modal" role="dialog" aria-modal="true" aria-labelledby="compose-title">
+    <div class="compose-card">
+      <button class="close-x" type="button" id="btn-close-compose" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.2);">×</button>
+      <h3 id="compose-title">علّق رسالة جديدة لـ موج</h3>
+      <p class="compose-sub">رسالتك ستُختم داخل ظرف وتُعلّق مباشرة على شجرة رأس السنة — مجاناً للأبد.</p>
+      <form id="compose-form">
+        <div class="field">
+          <label for="inp-sender">اسمك (أو لقبك)</label>
+          <input id="inp-sender" type="text" maxlength="32" required placeholder="مثال: صديقتك، أو اسمك..." />
+        </div>
+        <div class="field">
+          <label for="inp-message">رسالتك لموج</label>
+          <textarea id="inp-message" maxlength="700" required placeholder="اكتب أمنيتك أو كلمتك الجميلة لموج بمناسبة 2027..."></textarea>
+        </div>
+        <div class="field">
+          <label>لون الظرف</label>
+          <div class="swatches" id="color-swatches">
+            <button type="button" class="swatch-btn selected" data-theme="crimson" style="background:linear-gradient(135deg,#c1253c,#630d19);" title="أحمر مخملي"></button>
+            <button type="button" class="swatch-btn" data-theme="emerald" style="background:linear-gradient(135deg,#257a5b,#0e3829);" title="أخضر صنوبري"></button>
+            <button type="button" class="swatch-btn" data-theme="navy" style="background:linear-gradient(135deg,#294378,#0f1b33);" title="كحلي ليلي"></button>
+            <button type="button" class="swatch-btn" data-theme="cream" style="background:linear-gradient(135deg,#fffaf0,#e2cfa3);" title="عاجي كلاسيكي"></button>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:18px;">
+          <button class="big-btn primary" type="submit">ختم وتعليق الظرف 💌</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="لوحة الأوامر السريعة">
+    <div class="cmd-card">
+      <div class="cmd-input-wrap">
+        <span>🔍</span>
+        <input id="cmd-input" type="text" placeholder="ابحثي عن رسالة، أو نفّذي أمراً (ألعاب نارية، أضواء، صوت...)" />
+        <button class="pill-btn" id="btn-close-cmd" type="button" style="padding:4px 10px; font-size:0.75rem;">Esc</button>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mawj_ny_2027_state_v2';
+
+      const defaultMessages = [
+        {
+          id: 'hex-top',
+          sender: 'هيكس',
+          badge: 'الرسالة الذهبية',
+          date: '1/1/2027 • 12:00 ص',
+          theme: 'gold',
+          seal: '👑',
+          vip: true,
+          signature: '— هيكس (وكلود يسلّم عليك ✨)',
+          body: `أنا وصديقي كلود صممنا هذا الموقع خصيصاً لك يا موج.\n\nلأن الموقع القديم غدرك وطلب فلوس حتى يعرض رسائل أصدقائك، قررنا ما نترك سنة 2027 تبدأ وأنتِ زعلانة — فبنينا لك شجرة كاملة بكل زينتها، وكل رسالة هنا داخل ظرف مختوم ومجاني للأبد.\n\nكل عام وأنتِ بألف خير يا موج، وإن شاء الله تكون 2027 سنة خفيفة على قلبك، مليانة ضحك، وأناس صادقين يشبهون طيبتك.`
+        },
+        {
+          id: 'sample-1',
+          sender: 'نجمة الشتاء',
+          badge: 'أمنية 1/1',
+          date: '1/1/2027',
+          theme: 'crimson',
+          seal: '♥',
+          vip: false,
+          signature: '— مع كل المحبة',
+          body: `إلى موج الجميلة،\nأتمنى لكِ سنة تشبه صفاء أول صباح في يناير؛ تتساقط فيها عن قلبك كل الهموم وتزهر فيها كل الأحلام اللي تعبتِ عشانها. خليكِ دايماً بهذي الروح الحلوة.`
+        },
+        {
+          id: 'sample-2',
+          sender: 'رسالة من السهرة',
+          badge: 'ذكرى دافئة',
+          date: '1/1/2027',
+          theme: 'emerald',
+          seal: '✦',
+          vip: false,
+          signature: '— صديق/ة يقدّرك',
+          body: `كل سنة وأنتِ بخير وصحة وراحة بال يا موج.\nشكراً لأن وجودك يضيف بهجة ولطف لكل مكان، وأتمنى السنة الجديدة تعوّضك عن كل لحظة تعب بأيام ما تنسي من الفرح.`
+        },
+        {
+          id: 'sample-3',
+          sender: 'أمنية منتصف الليل',
+          badge: 'سرّي',
+          date: '1/1/2027',
+          theme: 'navy',
+          seal: '❄',
+          vip: false,
+          signature: '— سنة سعيدة 2027',
+          body: `يا موج، خلي بالكِ من نفسك هالسنة، احتفلي بالإنجازات الصغيرة قبل الكبيرة، ولا ترضين بأقل من الفرح اللي تستاهلينه. سنة جديدة مليئة بالنجاح والسكينة!`
+        },
+        {
+          id: 'sample-4',
+          sender: 'ظرف من أصدقائك',
+          badge: 'هدية مفتوحة',
+          date: '1/1/2027',
+          theme: 'cream',
+          seal: '★',
+          vip: false,
+          signature: '— اضغطي "علّق رسالة" لإضافة المزيد',
+          body: `هذا الظرف محجوز لكلام حلو جديد! أي صديق أو صديقة حابين يكتبون لك رسالة، يقدرون يضغطون على زر "علّق رسالة" ويختمونها داخل ظرف جديد ينضاف فوراً للشجرة.`
+        }
+      ];
+
+      const giftSurprises = [
+        '🎁 هدية 1: سنة 2027 ستكون سنة أخبار سعيدة وفرص جميلة تفرح قلبك يا موج!',
+        '🎁 هدية 2: تذكير لطيف — وجودك يصنع فرقاً كبيراً في حياة كل شخص قريب منك.',
+        '🎁 هدية 3: كوب شوكولاتة ساخنة افتراضي ☕ + أمنية بأيام هادئة وبعيدة عن أي ضغط.',
+        '🎁 هدية 4: هذه الشجرة كلها مجانية 100% — لأن اللطف ما ينباع بفلوس أبداً ✨'
+      ];
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mawj_ny_2027_state_v1');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.messages) && parsed.messages.length > 0) {
+              return {
+                messages: parsed.messages,
+                openedIds: Array.isArray(parsed.openedIds) ? parsed.openedIds : [],
+                likes: parsed.likes && typeof parsed.likes === 'object' ? parsed.likes : { 'hex-top': 1 },
+                likedByMe: Array.isArray(parsed.likedByMe) ? parsed.likedByMe : [],
+                wishes: Array.isArray(parsed.wishes) ? parsed.wishes : ['سنة سلام وضحك وراحة بال ✨'],
+                customDecor: Array.isArray(parsed.customDecor) ? parsed.customDecor : []
+              };
+            }
+          }
+        } catch (e) {}
+        return {
+          messages: defaultMessages.slice(),
+          openedIds: [],
+          likes: { 'hex-top': 1 },
+          likedByMe: [],
+          wishes: ['سنة سلام وضحك وراحة بال ✨'],
+          customDecor: []
+        };
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let state = loadState();
+      let currentFilter = 'all';
+      let currentView = 'grid';
+      let deckIndex = 0;
+      let searchQuery = '';
+      let currentLightMode = 'warm';
+      let activeMessageId = null;
+      let selectedTheme = 'crimson';
+      let soundEnabled = false;
+      let audioCtx = null;
+      let chimeTimer = null;
+      let decorateMode = false;
+      let decorColor = '#f5c96b';
+      let typewriterTimer = null;
+      let currentFullBody = '';
+      let snowCountTarget = 65;
+      let windValue = 0.4;
+      let pointer = { x: -999, y: -999 };
+
+      const treeSlots = [
+        { x: 250, y: 146, rot: 0 },
+        { x: 205, y: 226, rot: -8 },
+        { x: 295, y: 226, rot: 8 },
+        { x: 170, y: 312, rot: -6 },
+        { x: 252, y: 320, rot: 2 },
+        { x: 330, y: 312, rot: 7 },
+        { x: 148, y: 398, rot: -7 },
+        { x: 230, y: 404, rot: 4 },
+        { x: 308, y: 404, rot: -4 },
+        { x: 368, y: 396, rot: 6 }
+      ];
+
+      const lightCoords = [
+        [218, 134], [280, 136], [190, 198], [230, 206], [272, 206], [312, 198],
+        [152, 274], [196, 288], [250, 294], [304, 288], [348, 274],
+        [124, 358], [176, 376], [226, 384], [276, 384], [326, 376], [376, 358],
+        [98, 444], [150, 458], [202, 466], [250, 468], [300, 466], [352, 458], [402, 444]
+      ];
+
+      const lightPalettes = {
+        warm: ['#fff3c4', '#f5c96b', '#fbbf24', '#ffe599'],
+        festive: ['#ff5a6e', '#f5c96b', '#4ade80', '#60a5fa', '#f472b6'],
+        ice: ['#e0f2fe', '#7dd3fc', '#bae6fd', '#f8fafc'],
+        neon: ['#c084fc', '#f472b6', '#38bdf8', '#a78bfa'],
+        off: ['#4b5563']
+      };
+
+      const themeFillMap = {
+        gold: { body: '#6e4710', flap: '#c98e27', stroke: '#ffdf8c', seal: '#ffdf8c' },
+        crimson: { body: '#8a1626', flap: '#c8283e', stroke: '#f5c96b', seal: '#f5c96b' },
+        emerald: { body: '#124a36', flap: '#237c5c', stroke: '#f5c96b', seal: '#d62d43' },
+        navy: { body: '#152547', flap: '#2c4a87', stroke: '#bae6fd', seal: '#f5c96b' },
+        cream: { body: '#e7d2aa', flap: '#fff7e6', stroke: '#b89452', seal: '#b91c32' }
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 3000);
+      }
+
+      function updateLiveClock() {
+        const now = new Date();
+        let hours = now.getHours();
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        const ampm = hours >= 12 ? 'م' : 'ص';
+        hours = hours % 12 || 12;
+        const clockEl = document.getElementById('live-clock');
+        if (clockEl) clockEl.textContent = `1/1/2027 • ${hours}:${mins} ${ampm}`;
+      }
+
+      // Spotlight & 3D Tilt Tracking
+      document.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        const card = e.target.closest('.spotlight-card');
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        }
+      });
+
+      const treeStage = document.getElementById('tree-stage');
+      const treeWrapper = document.getElementById('tree-wrapper');
+      treeStage.addEventListener('pointermove', (e) => {
+        if (window.innerWidth < 880 || decorateMode) return;
+        const r = treeStage.getBoundingClientRect();
+        const dx = (e.clientX - r.left) / r.width - 0.5;
+        const dy = (e.clientY - r.top) / r.height - 0.5;
+        treeWrapper.style.transform = `perspective(1000px) rotateY(${(dx * 5).toFixed(2)}deg) rotateX(${(-dy * 4).toFixed(2)}deg)`;
+      });
+      treeStage.addEventListener('pointerleave', () => {
+        treeWrapper.style.transform = '';
+      });
+
+      // Audio Engine (Web Audio API)
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      }
+
+      function playNote(freq, dur = 0.65, vol = 0.05, delay = 0, forcePlay = false) {
+        if ((!soundEnabled && !forcePlay) || !audioCtx) return;
+        const t = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(vol, t + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.05);
+      }
+
+      function playOpenChime() {
+        if (!soundEnabled) return;
+        ensureAudio();
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playNote(f, 0.85, 0.045, i * 0.075));
+      }
+
+      function startMusicBoxLoop() {
+        stopMusicBoxLoop();
+        const melody = [
+          659.25, 659.25, 659.25, 0,
+          659.25, 659.25, 659.25, 0,
+          659.25, 783.99, 523.25, 587.33, 659.25, 0,
+          698.46, 698.46, 698.46, 698.46, 698.46, 659.25, 659.25, 0,
+          783.99, 783.99, 698.46, 587.33, 523.25, 0
+        ];
+        let idx = 0;
+        chimeTimer = setInterval(() => {
+          if (!soundEnabled) return;
+          const freq = melody[idx % melody.length];
+          if (freq > 0) playNote(freq, 0.52, 0.022, 0);
+          idx++;
+        }, 420);
+      }
+
+      function stopMusicBoxLoop() {
+        if (chimeTimer) { clearInterval(chimeTimer); chimeTimer = null; }
+      }
+
+      function toggleSound() {
+        soundEnabled = !soundEnabled;
+        const btn = document.getElementById('btn-sound');
+        if (soundEnabled) {
+          ensureAudio();
+          btn.textContent = '🔊 الصوت';
+          btn.classList.add('active');
+          playOpenChime();
+          startMusicBoxLoop();
+          showToast('تم تشغيل صندوق الموسيقى ✨');
+        } else {
+          btn.textContent = '🔇 الصوت';
+          btn.classList.remove('active');
+          stopMusicBoxLoop();
+        }
+      }
+
+      // Render Tree Lights
+      function renderTreeLights() {
+        const layer = document.getElementById('tree-lights-layer');
+        treeWrapper.classList.toggle('lights-off', currentLightMode === 'off');
+        const palette = lightPalettes[currentLightMode] || lightPalettes.warm;
+        const ns = 'http://www.w3.org/2000/svg';
+        layer.innerHTML = '';
+        lightCoords.forEach(([cx, cy], idx) => {
+          const color = palette[idx % palette.length];
+          const cls = idx % 3 === 0 ? 'twinkle-fast' : idx % 2 === 0 ? 'twinkle' : 'twinkle-slow';
+          const c = document.createElementNS(ns, 'circle');
+          c.setAttribute('cx', cx);
+          c.setAttribute('cy', cy);
+          c.setAttribute('r', currentLightMode === 'off' ? '3' : '5.6');
+          c.setAttribute('fill', color);
+          c.setAttribute('style', `color:${color}; animation-delay:${(idx * 0.16).toFixed(2)}s;`);
+          c.setAttribute('class', cls);
+          layer.appendChild(c);
+        });
+      }
+
+      // Render Custom User Ornaments
+      function renderCustomDecor() {
+        const layer = document.getElementById('custom-decor-layer');
+        const ns = 'http://www.w3.org/2000/svg';
+        layer.innerHTML = '';
+        state.customDecor.forEach((d, idx) => {
+          const c = document.createElementNS(ns, 'circle');
+          c.setAttribute('cx', d.x);
+          c.setAttribute('cy', d.y);
+          c.setAttribute('r', d.r || 6.5);
+          c.setAttribute('fill', d.color);
+          c.setAttribute('stroke', 'rgba(255,255,255,0.65)');
+          c.setAttribute('stroke-width', '1');
+          c.setAttribute('class', 'ornament-ball twinkle-slow');
+          c.style.color = d.color;
+          c.style.animationDelay = `${(idx * 0.2).toFixed(2)}s`;
+          c.addEventListener('click', (e) => {
+            if (decorateMode) return;
+            e.stopPropagation();
+            ensureAudio();
+            playNote(523.25 + (idx % 7) * 85, 0.55, 0.055, 0, true);
+            c.classList.remove('swinging');
+            void c.getBoundingClientRect();
+            c.classList.add('swinging');
+          });
+          layer.appendChild(c);
+        });
+      }
+
+      // Render Hanging Envelopes on Tree (Inner <g> animates so outer translate stays exact!)
+      function renderTreeEnvelopes() {
+        const layer = document.getElementById('tree-envelopes-layer');
+        layer.innerHTML = '';
+        const ns = 'http://www.w3.org/2000/svg';
+        const toShow = state.messages.slice(0, treeSlots.length);
+
+        toShow.forEach((msg, idx) => {
+          const slot = treeSlots[idx];
+          const colors = themeFillMap[msg.theme] || themeFillMap.crimson;
+          const isVip = !!msg.vip;
+          const w = isVip ? 42 : 30;
+          const h = isVip ? 28 : 20;
+
+          const g = document.createElementNS(ns, 'g');
+          g.setAttribute('class', `tree-envelope-node${isVip ? ' vip-node' : ''}`);
+          g.setAttribute('transform', `translate(${slot.x}, ${slot.y}) rotate(${slot.rot})`);
+          g.setAttribute('role', 'button');
+          g.setAttribute('tabindex', '0');
+          g.setAttribute('aria-label', `فتح ظرف ${msg.sender}`);
+
+          const inner = document.createElementNS(ns, 'g');
+          inner.setAttribute('class', 'tree-envelope-inner');
+          g.appendChild(inner);
+
+          const line = document.createElementNS(ns, 'line');
+          line.setAttribute('x1', '0');
+          line.setAttribute('y1', -h / 2 - 12);
+          line.setAttribute('x2', '0');
+          line.setAttribute('y2', -h / 2);
+          line.setAttribute('stroke', '#f5c96b');
+          line.setAttribute('stroke-width', isVip ? '2' : '1.3');
+          inner.appendChild(line);
+
+          const rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', -w / 2);
+          rect.setAttribute('y', -h / 2);
+          rect.setAttribute('width', w);
+          rect.setAttribute('height', h);
+          rect.setAttribute('rx', '3');
+          rect.setAttribute('fill', colors.body);
+          rect.setAttribute('stroke', colors.stroke);
+          rect.setAttribute('stroke-width', isVip ? '2' : '1.2');
+          inner.appendChild(rect);
+
+          const flap = document.createElementNS(ns, 'polygon');
+          flap.setAttribute('points', `${-w / 2},${-h / 2} ${w / 2},${-h / 2} 0,${isVip ? 3 : 2}`);
+          flap.setAttribute('fill', colors.flap);
+          inner.appendChild(flap);
+
+          const seal = document.createElementNS(ns, 'circle');
+          seal.setAttribute('cx', '0');
+          seal.setAttribute('cy', '2');
+          seal.setAttribute('r', isVip ? '5.5' : '3.6');
+          seal.setAttribute('fill', colors.seal);
+          inner.appendChild(seal);
+
+          if (isVip) {
+            const labelBg = document.createElementNS(ns, 'rect');
+            labelBg.setAttribute('x', '-26');
+            labelBg.setAttribute('y', h / 2 + 3);
+            labelBg.setAttribute('width', '52');
+            labelBg.setAttribute('height', '15');
+            labelBg.setAttribute('rx', '7.5');
+            labelBg.setAttribute('fill', 'rgba(10, 16, 28, 0.9)');
+            labelBg.setAttribute('stroke', '#f5c96b');
+            labelBg.setAttribute('stroke-width', '0.9');
+            inner.appendChild(labelBg);
+
+            const txt = document.createElementNS(ns, 'text');
+            txt.setAttribute('x', '0');
+            txt.setAttribute('y', h / 2 + 13.5);
+            txt.setAttribute('text-anchor', 'middle');
+            txt.setAttribute('fill', '#ffe8a6');
+            txt.setAttribute('font-size', '9.5');
+            txt.setAttribute('font-weight', '700');
+            txt.textContent = 'هيكس';
+            inner.appendChild(txt);
+          }
+
+          g.addEventListener('click', (e) => {
+            if (decorateMode) return;
+            e.stopPropagation();
+            openLetter(msg.id);
+          });
+          g.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(msg.id); }
+          });
+          layer.appendChild(g);
+        });
+      }
+
+      // Wire Musical Ornaments
+      document.querySelectorAll('#tree-ornaments .ornament-ball').forEach((ball) => {
+        ball.addEventListener('click', (e) => {
+          if (decorateMode) return;
+          e.stopPropagation();
+          ensureAudio();
+          const freq = parseFloat(ball.getAttribute('data-note')) || 659.25;
+          playNote(freq, 0.72, 0.06, 0, true);
+          ball.classList.remove('swinging');
+          void ball.getBoundingClientRect();
+          ball.classList.add('swinging');
+          spawnFireworkBurst(e.clientX, e.clientY, 12);
+        });
+      });
+
+      // Wire Interactive Gift Boxes
+      document.querySelectorAll('.gift-box-item').forEach((box) => {
+        box.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = parseInt(box.getAttribute('data-gift'), 10) || 0;
+          box.classList.remove('popping');
+          void box.getBoundingClientRect();
+          box.classList.add('popping');
+          ensureAudio();
+          playNote(783.99, 0.45, 0.055, 0, true);
+          playNote(1046.5, 0.65, 0.05, 0.08, true);
+          triggerConfetti(false);
+          showToast(giftSurprises[idx % giftSurprises.length]);
+        });
+      });
+
+      // Wire Top Star Supernova
+      const starEl = document.getElementById('tree-star');
+      starEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        starEl.classList.remove('supernova');
+        void starEl.getBoundingClientRect();
+        starEl.classList.add('supernova');
+        launchFireworksShow();
+        showToast('✨ أُطلقت أمنيات النجمة الذهبية!');
+      });
+
+      // Custom Tree Decorator Click
+      const treeSvg = document.getElementById('tree-svg');
+      treeSvg.addEventListener('click', (e) => {
+        if (!decorateMode) return;
+        const pt = treeSvg.createSVGPoint();
+        pt.x = e.clientX;
+        pt.y = e.clientY;
+        const ctm = treeSvg.getScreenCTM();
+        if (!ctm) return;
+        const svgPt = pt.matrixTransform(ctm.inverse());
+        if (svgPt.y < 95 || svgPt.y > 468 || svgPt.x < 85 || svgPt.x > 415) {
+          showToast('اضغطي على أغصان الشجرة الخضراء لوضع الزينة ✨');
+          return;
+        }
+        state.customDecor.push({ x: Math.round(svgPt.x), y: Math.round(svgPt.y), color: decorColor, r: 6 + Math.random() * 3 });
+        saveState();
+        renderCustomDecor();
+        ensureAudio();
+        playNote(880 + Math.random() * 220, 0.35, 0.045, 0, true);
+        spawnFireworkBurst(e.clientX, e.clientY, 10);
+      });
+
+      function createEnvelopeCardHtml(msg, featured = false) {
+        const isOpened = state.openedIds.includes(msg.id);
+        const isFav = state.likedByMe.includes(msg.id);
+        const classes = ['env-card', `theme-${msg.theme}`];
+        if (featured) classes.push('featured');
+        if (isOpened) classes.push('opened');
+
+        return `
+          <div class="${classes.join(' ')}" data-id="${escapeHtml(msg.id)}" role="button" tabindex="0" aria-label="فتح ظرف ${escapeHtml(msg.sender)}">
+            <div class="envelope-body">
+              <div class="env-flap-top"></div>
+              <div class="env-fold-left"></div>
+              <div class="env-fold-right"></div>
+              <div class="env-stamp">${escapeHtml(msg.badge || '2027')}</div>
+              ${isFav ? '<div class="env-fav-indicator" title="مفضلة">❤️</div>' : ''}
+              <div class="wax-seal">${escapeHtml(msg.seal || '✨')}</div>
+              <div class="env-meta">
+                <div>
+                  <div class="env-sender">من: ${escapeHtml(msg.sender)}</div>
+                  <div class="env-hint">${isOpened ? 'انقري لإعادة القراءة' : 'اضغطي لكسر الختم وفتح الظرف'}</div>
+                </div>
+                <span class="env-status-pill">${isOpened ? '✓ مقروءة' : 'مختوم'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function getFilteredOthers() {
+        const hexMsg = state.messages.find(m => m.id === 'hex-top') || state.messages[0];
+        const q = searchQuery.trim().toLowerCase();
+        return state.messages.filter(m => {
+          if (m.id === hexMsg.id) return false;
+          const opened = state.openedIds.includes(m.id);
+          const fav = state.likedByMe.includes(m.id);
+          if (currentFilter === 'unread' && opened) return false;
+          if (currentFilter === 'opened' && !opened) return false;
+          if (currentFilter === 'fav' && !fav) return false;
+          if (q && !m.sender.toLowerCase().includes(q) && !m.body.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function bindEnvelopeCards() {
+        document.querySelectorAll('.env-card').forEach(card => {
+          const id = card.getAttribute('data-id');
+          card.addEventListener('click', () => openLetter(id));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(id); }
+          });
+          // Smooth 3D card tilt on desktop
+          card.addEventListener('pointermove', (e) => {
+            if (window.innerWidth < 760) return;
+            const r = card.getBoundingClientRect();
+            const dx = (e.clientX - r.left) / r.width - 0.5;
+            const dy = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${(dx * 10).toFixed(1)}deg) rotateX(${(-dy * 8).toFixed(1)}deg) translateY(-4px)`;
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      function renderAllEnvelopes() {
+        const hexMsg = state.messages.find(m => m.id === 'hex-top') || state.messages[0];
+        document.getElementById('hex-envelope-container').innerHTML = createEnvelopeCardHtml(hexMsg, true);
+
+        const filtered = getFilteredOthers();
+        const grid = document.getElementById('envelope-grid');
+        const deckView = document.getElementById('deck-view');
+        const deckStage = document.getElementById('deck-stage');
+        const deckCounter = document.getElementById('deck-counter');
+
+        grid.classList.toggle('hidden-view', currentView !== 'grid');
+        deckView.classList.toggle('active', currentView === 'deck');
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="glass-card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">لا توجد ظروف مطابقة للبحث أو التصنيف حالياً ✨</div>`;
+          deckStage.innerHTML = `<div class="glass-card" style="text-align:center; color:var(--text-muted);">لا توجد ظروف لعرضها هنا ✨</div>`;
+          deckCounter.textContent = '0 / 0';
+        } else {
+          grid.innerHTML = filtered.map(m => createEnvelopeCardHtml(m, false)).join('');
+          if (deckIndex >= filtered.length) deckIndex = 0;
+          if (deckIndex < 0) deckIndex = filtered.length - 1;
+          deckStage.innerHTML = createEnvelopeCardHtml(filtered[deckIndex], true);
+          deckCounter.textContent = `${deckIndex + 1} / ${filtered.length}`;
+        }
+
+        bindEnvelopeCards();
+
+        // Update stats & progress bar
+        const total = state.messages.length;
+        const openedCount = state.openedIds.filter(id => state.messages.some(m => m.id === id)).length;
+        const pct = total > 0 ? Math.round((openedCount / total) * 100) : 0;
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-opened').textContent = openedCount;
+        document.getElementById('progress-pct').textContent = `${pct}%`;
+        document.getElementById('progress-fill').style.width = `${pct}%`;
+      }
+
+      function triggerConfetti(vip = false) {
+        if (typeof window.confetti === 'function') {
+          window.confetti({
+            particleCount: vip ? 105 : 55,
+            spread: vip ? 92 : 66,
+            origin: { y: 0.56 },
+            colors: ['#f5c96b', '#fff3c4', '#d62d43', '#4ade80', '#ffffff']
+          });
+        }
+      }
+
+      function startTypewriter(text) {
+        clearInterval(typewriterTimer);
+        currentFullBody = text;
+        const el = document.getElementById('modal-body');
+        el.textContent = '';
+        let i = 0;
+        typewriterTimer = setInterval(() => {
+          i += 2;
+          if (i >= text.length) {
+            el.textContent = text;
+            clearInterval(typewriterTimer);
+            typewriterTimer = null;
+          } else {
+            el.textContent = text.slice(0, i);
+          }
+        }, 16);
+      }
+
+      document.getElementById('modal-body').addEventListener('click', () => {
+        if (typewriterTimer) {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          document.getElementById('modal-body').textContent = currentFullBody;
+        }
+      });
+
+      function renderModalDots() {
+        const dots = document.getElementById('modal-dots');
+        dots.innerHTML = state.messages.map(m =>
+          `<button type="button" class="modal-dot${m.id === activeMessageId ? ' active' : ''}" data-dot-id="${escapeHtml(m.id)}" aria-label="الانتقال إلى ${escapeHtml(m.sender)}"></button>`
+        ).join('');
+        dots.querySelectorAll('.modal-dot').forEach(btn => {
+          btn.addEventListener('click', () => openLetter(btn.getAttribute('data-dot-id')));
+        });
+      }
+
+      function openLetter(id) {
+        const msg = state.messages.find(m => m.id === id);
+        if (!msg) return;
+        activeMessageId = id;
+
+        if (!state.openedIds.includes(id)) {
+          state.openedIds.push(id);
+          saveState();
+          renderAllEnvelopes();
+        }
+
+        const modal = document.getElementById('letter-modal');
+        const box = document.getElementById('env-anim-box');
+        const back = document.getElementById('anim-env-back');
+        const front = document.getElementById('anim-env-front');
+        const flap = document.getElementById('anim-env-flap');
+        const seal = document.getElementById('anim-seal');
+        const parchment = document.getElementById('parchment-card');
+
+        const isVip = !!msg.vip;
+        back.classList.toggle('vip-back', isVip);
+        front.classList.toggle('vip-front', isVip);
+        flap.classList.toggle('vip-flap', isVip);
+        seal.textContent = msg.seal || '✨';
+
+        document.getElementById('modal-sender').textContent = `من: ${msg.sender}`;
+        document.getElementById('modal-date').textContent = msg.date || '1/1/2027';
+        document.getElementById('modal-sign').textContent = msg.signature || `— ${msg.sender}`;
+        updateLikeButton();
+        renderModalDots();
+
+        box.classList.remove('opening', 'minimized');
+        parchment.classList.remove('visible');
+        modal.classList.add('open');
+
+        playOpenChime();
+        clearInterval(typewriterTimer);
+        document.getElementById('modal-body').textContent = '';
+
+        setTimeout(() => box.classList.add('opening'), 100);
+        setTimeout(() => {
+          box.classList.add('minimized');
+          parchment.classList.add('visible');
+          startTypewriter(msg.body);
+          triggerConfetti(isVip);
+        }, 520);
+      }
+
+      function updateLikeButton() {
+        const btn = document.getElementById('btn-like-letter');
+        const count = state.likes[activeMessageId] || 0;
+        const liked = state.likedByMe.includes(activeMessageId);
+        btn.classList.toggle('liked', liked);
+        btn.innerHTML = `${liked ? '❤️' : '🤍'} <span id="like-count">${count}</span>`;
+      }
+
+      function closeLetterModal() {
+        clearInterval(typewriterTimer);
+        document.getElementById('letter-modal').classList.remove('open');
+      }
+
+      // Copy fallback helper
+      function copyTextSafe(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+      }
+
+      // Wishing Lanterns
+      function renderWishes() {
+        const log = document.getElementById('wishes-log');
+        log.innerHTML = state.wishes.slice(-7).reverse().map(w => `<span class="wish-chip" data-wish="${escapeHtml(w)}">🏮 ${escapeHtml(w)}</span>`).join('');
+        log.querySelectorAll('.wish-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            launchLantern(chip.getAttribute('data-wish'));
+            showToast('أُعيد إطلاق فانوس الأمنية نحو النجوم ✨');
+          });
+        });
+      }
+
+      function launchLantern(text) {
+        const layer = document.getElementById('lantern-layer');
+        const el = document.createElement('div');
+        el.className = 'flying-lantern';
+        el.style.left = `${14 + Math.random() * 72}%`;
+        el.innerHTML = `<div class="lantern-orb"></div><span>${escapeHtml(text)}</span>`;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 7400);
+      }
+
+      // Interactive Snow & Fireworks Canvas (pointer-reactive!)
+      const canvas = document.getElementById('sky-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0;
+      const snowflakes = [];
+      const stars = [];
+      const sparks = [];
+
+      function resizeCanvas() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+
+      function syncSnowCount() {
+        while (snowflakes.length < snowCountTarget) {
+          snowflakes.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: Math.random() * 2.4 + 0.8,
+            vy: Math.random() * 0.9 + 0.35,
+            vx: (Math.random() - 0.5) * 0.35,
+            o: Math.random() * 0.65 + 0.25
+          });
+        }
+        if (snowflakes.length > snowCountTarget) snowflakes.length = snowCountTarget;
+      }
+
+      function initSky() {
+        resizeCanvas();
+        stars.length = 0;
+        const starCount = Math.min(110, Math.floor((W * H) / 9500));
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H * 0.78,
+            r: Math.random() * 1.7 + 0.35,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+        syncSnowCount();
+      }
+
+      function spawnFireworkBurst(x, y, count = 34) {
+        const colors = ['#f5c96b', '#ff6b81', '#7dd3fc', '#86efac', '#fff5d6', '#c084fc'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.14;
+          const speed = Math.random() * 3.5 + 1.2;
+          sparks.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, color, r: Math.random() * 2.2 + 1 });
+        }
+      }
+
+      function launchFireworksShow() {
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            spawnFireworkBurst(W * (0.18 + Math.random() * 0.64), H * (0.12 + Math.random() * 0.3), 38);
+            if (soundEnabled) playNote(420 + Math.random() * 480, 0.32, 0.03, 0);
+          }, i * 280);
+        }
+        triggerConfetti(true);
+      }
+
+      // Click anywhere on open background to launch mini sparkle burst!
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('button, a, input, textarea, .env-card, .glass-card, .modal-backdrop, .topbar, .tree-svg, .wish-chip')) return;
+        spawnFireworkBurst(e.clientX, e.clientY, 20);
+        if (soundEnabled) playNote(580 + Math.random() * 360, 0.25, 0.025, 0);
+      });
+
+      let skyTick = 0;
+      function animateSky() {
+        skyTick += 0.025;
+        ctx.clearRect(0, 0, W, H);
+
+        stars.forEach(s => {
+          const alpha = 0.28 + 0.68 * Math.abs(Math.sin(skyTick + s.phase));
+          ctx.fillStyle = `rgba(255, 245, 215, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        snowflakes.forEach(f => {
+          // Subtle pointer breeze repel
+          const dx = f.x - pointer.x;
+          const dy = f.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 95 && dist > 1) {
+            f.x += (dx / dist) * 1.1;
+            f.y += (dy / dist) * 0.4;
+          }
+          f.y += f.vy;
+          f.x += f.vx + windValue * 0.14 + Math.sin(skyTick + f.y * 0.01) * 0.22;
+          if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+          if (f.x > W + 10) f.x = -10;
+          if (f.x < -10) f.x = W + 10;
+          ctx.fillStyle = `rgba(240, 248, 255, ${f.o})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.048;
+          p.life -= 0.019;
+          if (p.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(animateSky);
+      }
+
+      // Command Palette (Ctrl+K)
+      function openCmd() {
+        document.getElementById('cmd-modal').classList.add('open');
+        const inp = document.getElementById('cmd-input');
+        inp.value = '';
+        renderCmdList('');
+        setTimeout(() => inp.focus(), 60);
+      }
+      function closeCmd() {
+        document.getElementById('cmd-modal').classList.remove('open');
+      }
+      function renderCmdList(query) {
+        const q = query.trim().toLowerCase();
+        const actions = [
+          { label: '👑 فتح رسالة هيكس الذهبية', hint: 'رسالة رئيسية', run: () => openLetter('hex-top') },
+          { label: '✉️ تعليق رسالة جديدة على الشجرة', hint: 'إضافة', run: () => openCompose() },
+          { label: '🎆 إطلاق عرض ألعاب نارية', hint: 'تأثير', run: () => launchFireworksShow() },
+          { label: '🎲 فتح ظرف عشوائي', hint: 'مفاجأة', run: () => document.getElementById('btn-open-random').click() },
+          { label: soundEnabled ? '🔇 كتم صندوق الموسيقى' : '🔊 تشغيل صندوق الموسيقى', hint: 'صوت', run: () => toggleSound() },
+          ...state.messages.map(m => ({ label: `💌 فتح ظرف: ${m.sender}`, hint: state.openedIds.includes(m.id) ? 'مقروءة' : 'مختوم', run: () => openLetter(m.id) }))
+        ];
+        const filtered = q ? actions.filter(a => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q)) : actions;
+        const list = document.getElementById('cmd-list');
+        list.innerHTML = filtered.map((a, i) => `<button type="button" class="cmd-item" data-cmd-idx="${i}"><span>${escapeHtml(a.label)}</span><small>${escapeHtml(a.hint)}</small></button>`).join('');
+        list.querySelectorAll('.cmd-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-cmd-idx'), 10);
+            closeCmd();
+            if (filtered[idx]) filtered[idx].run();
+          });
+        });
+      }
+
+      // Wire Controls
+      document.getElementById('btn-cmd').addEventListener('click', openCmd);
+      document.getElementById('btn-open-all-read').addEventListener('click', openCmd);
+      document.getElementById('btn-close-cmd').addEventListener('click', closeCmd);
+      document.getElementById('cmd-modal').addEventListener('click', (e) => { if (e.target.id === 'cmd-modal') closeCmd(); });
+      document.getElementById('cmd-input').addEventListener('input', (e) => renderCmdList(e.target.value));
+
+      document.getElementById('btn-sound').addEventListener('click', toggleSound);
+      document.getElementById('btn-fireworks').addEventListener('click', launchFireworksShow);
+      document.getElementById('btn-open-hex').addEventListener('click', () => openLetter('hex-top'));
+
+      document.getElementById('btn-open-random').addEventListener('click', () => {
+        const unread = state.messages.filter(m => !state.openedIds.includes(m.id));
+        const pool = unread.length > 0 ? unread : state.messages;
+        openLetter(pool[Math.floor(Math.random() * pool.length)].id);
+      });
+
+      // Studio Tabs
+      document.querySelectorAll('.studio-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-studio');
+          document.querySelectorAll('.studio-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.studio-pane').forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById(`pane-${target}`).classList.add('active');
+        });
+      });
+
+      // Lights Mode
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentLightMode = btn.getAttribute('data-mode');
+          renderTreeLights();
+        });
+      });
+
+      // Snow & Wind Sliders
+      document.getElementById('snow-slider').addEventListener('input', (e) => {
+        snowCountTarget = parseInt(e.target.value, 10);
+        document.getElementById('snow-val').textContent = snowCountTarget < 40 ? 'هادئ' : snowCountTarget < 100 ? 'متوسط' : 'عاصفة';
+        syncSnowCount();
+      });
+      document.getElementById('wind-slider').addEventListener('input', (e) => {
+        windValue = parseInt(e.target.value, 10) / 5;
+        const abs = Math.abs(parseInt(e.target.value, 10));
+        document.getElementById('wind-val').textContent = abs < 4 ? 'هادئة' : abs < 12 ? 'خفيفة' : 'قوية';
+      });
+
+      // Decorate Tree Tools
+      document.getElementById('btn-toggle-decorate').addEventListener('click', (e) => {
+        decorateMode = !decorateMode;
+        treeWrapper.classList.toggle('decorate-mode', decorateMode);
+        e.currentTarget.classList.toggle('active', decorateMode);
+        e.currentTarget.textContent = decorateMode ? '✓ إنهاء التزيين' : '➕ تزيين';
+        if (decorateMode) showToast('اضغطي على أغصان الشجرة لإضافة زينة!');
+      });
+      document.querySelectorAll('#decor-colors .mini-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          document.querySelectorAll('#decor-colors .mini-dot').forEach(d => d.classList.remove('selected'));
+          dot.classList.add('selected');
+          decorColor = dot.getAttribute('data-color');
+        });
+      });
+      document.getElementById('btn-clear-decor').addEventListener('click', () => {
+        state.customDecor = [];
+        saveState();
+        renderCustomDecor();
+        showToast('تم مسح الزينة الإضافية.');
+      });
+
+      // Search, Filters & View Switch
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        deckIndex = 0;
+        renderAllEnvelopes();
+      });
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.getAttribute('data-filter');
+          deckIndex = 0;
+          renderAllEnvelopes();
+        });
+      });
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-view]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentView = btn.getAttribute('data-view');
+          renderAllEnvelopes();
+        });
+      });
+      document.getElementById('deck-prev').addEventListener('click', () => { deckIndex--; renderAllEnvelopes(); });
+      document.getElementById('deck-next').addEventListener('click', () => { deckIndex++; renderAllEnvelopes(); });
+
+      // Letter Modal Actions
+      document.getElementById('btn-close-letter').addEventListener('click', closeLetterModal);
+      document.getElementById('btn-close-bottom').addEventListener('click', closeLetterModal);
+      document.getElementById('letter-modal').addEventListener('click', (e) => { if (e.target.id === 'letter-modal') closeLetterModal(); });
+
+      document.getElementById('btn-like-letter').addEventListener('click', () => {
+        if (!activeMessageId) return;
+        const idx = state.likedByMe.indexOf(activeMessageId);
+        if (idx >= 0) {
+          state.likedByMe.splice(idx, 1);
+          state.likes[activeMessageId] = Math.max(0, (state.likes[activeMessageId] || 1) - 1);
+        } else {
+          state.likedByMe.push(activeMessageId);
+          state.likes[activeMessageId] = (state.likes[activeMessageId] || 0) + 1;
+          triggerConfetti(false);
+        }
+        saveState();
+        updateLikeButton();
+        renderAllEnvelopes();
+      });
+
+      document.getElementById('btn-copy-letter').addEventListener('click', () => {
+        const msg = state.messages.find(m => m.id === activeMessageId);
+        if (!msg) return;
+        copyTextSafe(`من: ${msg.sender}\n\n${msg.body}\n\n${msg.signature || ''}`).then(() => {
+          showToast('تم نسخ نص الرسالة بنجاح 📋');
+        });
+      });
+
+      document.getElementById('btn-next-letter').addEventListener('click', () => {
+        const idx = state.messages.findIndex(m => m.id === activeMessageId);
+        openLetter(state.messages[(idx + 1) % state.messages.length].id);
+      });
+      document.getElementById('btn-prev-letter').addEventListener('click', () => {
+        const idx = state.messages.findIndex(m => m.id === activeMessageId);
+        openLetter(state.messages[(idx - 1 + state.messages.length) % state.messages.length].id);
+      });
+
+      // Compose Modal
+      function openCompose() { document.getElementById('compose-modal').classList.add('open'); }
+      function closeCompose() { document.getElementById('compose-modal').classList.remove('open'); }
+
+      document.getElementById('btn-open-compose').addEventListener('click', openCompose);
+      document.getElementById('btn-add-from-panel').addEventListener('click', openCompose);
+      document.getElementById('btn-close-compose').addEventListener('click', closeCompose);
+      document.getElementById('compose-modal').addEventListener('click', (e) => { if (e.target.id === 'compose-modal') closeCompose(); });
+
+      document.querySelectorAll('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedTheme = btn.getAttribute('data-theme');
+        });
+      });
+
+      document.getElementById('compose-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const sender = document.getElementById('inp-sender').value.trim();
+        const body = document.getElementById('inp-message').value.trim();
+        if (!sender || !body) return;
+        const now = new Date();
+        let h = now.getHours();
+        const m = String(now.getMinutes()).padStart(2, '0');
+        const ap = h >= 12 ? 'م' : 'ص';
+        h = h % 12 || 12;
+
+        state.messages.push({
+          id: 'msg-' + Date.now(),
+          sender,
+          badge: 'رسالة جديدة',
+          date: `1/1/2027 • ${h}:${m} ${ap}`,
+          theme: selectedTheme,
+          seal: ['♥', '✦', '★', '❄'][Math.floor(Math.random() * 4)],
+          vip: false,
+          signature: `— ${sender}`,
+          body
+        });
+        saveState();
+        renderTreeEnvelopes();
+        renderAllEnvelopes();
+        document.getElementById('compose-form').reset();
+        closeCompose();
+        triggerConfetti(false);
+        showToast(`تم ختم ظرف "${sender}" وتعليقه على الشجرة! 💌`);
+      });
+
+      // Wishes Form
+      document.getElementById('wish-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('wish-input');
+        const val = inp.value.trim();
+        if (!val) return;
+        state.wishes.push(val);
+        saveState();
+        renderWishes();
+        launchLantern(val);
+        inp.value = '';
+        if (soundEnabled) playOpenChime();
+        showToast('أُطلق فانوس أمنيتك نحو السماء ✨');
+      });
+
+      // Backup Export
+      document.getElementById('btn-export-backup').addEventListener('click', () => {
+        const text = state.messages.map(m => `من: ${m.sender} (${m.date})\n${m.body}\n${m.signature}\n---`).join('\n\n');
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'mawj_new_year_2027_messages.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('تم حفظ نسخة نصية من جميع رسائل موج!');
+      });
+
+      // Global Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openCmd();
+          return;
+        }
+        if (e.key === 'Escape') {
+          closeLetterModal();
+          closeCompose();
+          closeCmd();
+          return;
+        }
+        if (document.getElementById('letter-modal').classList.contains('open')) {
+          if (e.key === 'ArrowLeft') document.getElementById('btn-next-letter').click();
+          if (e.key === 'ArrowRight') document.getElementById('btn-prev-letter').click();
+        }
+      });
+
+      // =====================================================
+      // Spring-Physics Touch & Drag Tree Sway Engine
+      // =====================================================
+      const swayRig = document.getElementById('tree-sway-rig');
+      const envLayerForSway = document.getElementById('tree-envelopes-layer');
+      let swayAngle = 0;       // current lean in degrees
+      let swayVel = 0;         // angular velocity
+      let swayTarget = 0;      // drag target angle
+      let isDraggingTree = false;
+      let dragStartX = 0;
+      let dragMoved = false;
+      let lastShakeBurst = 0;
+
+      function spawnTreeSnowShake(intensity = 1) {
+        const rect = treeSvg.getBoundingClientRect();
+        const count = Math.min(28, Math.floor(10 * intensity));
+        for (let i = 0; i < count; i++) {
+          const sx = rect.left + rect.width * (0.18 + Math.random() * 0.64);
+          const sy = rect.top + rect.height * (0.18 + Math.random() * 0.56);
+          const isGold = Math.random() < 0.35;
+          sparks.push({
+            x: sx,
+            y: sy,
+            vx: (swayVel * 0.55) + (Math.random() - 0.5) * 2.8,
+            vy: Math.random() * 1.6 - 0.4,
+            life: isGold ? 0.95 : 1.15,
+            color: isGold ? '#ffe394' : '#f0f8ff',
+            r: isGold ? (Math.random() * 2 + 1) : (Math.random() * 2.8 + 1.4)
+          });
+        }
+      }
+
+      function impulseTree(strength = 10) {
+        swayVel += strength;
+        spawnTreeSnowShake(Math.min(2.4, Math.abs(strength) / 4.5));
+        ensureAudio();
+        playNote(659.25, 0.38, 0.032, 0, true);
+        playNote(783.99, 0.45, 0.025, 0.07, true);
+      }
+
+      function onTreePointerDown(e) {
+        if (decorateMode) return;
+        isDraggingTree = true;
+        dragMoved = false;
+        dragStartX = e.clientX;
+        swayTarget = swayAngle;
+        treeSvg.classList.add('is-dragging');
+      }
+
+      function onTreePointerMove(e) {
+        if (!isDraggingTree) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 5) dragMoved = true;
+        // Clamp flexible tree bend to a natural +/- 14 degrees
+        const clamped = Math.max(-14, Math.min(14, dx * 0.085));
+        swayVel = (clamped - swayTarget) * 0.65;
+        swayTarget = clamped;
+
+        const now = performance.now();
+        if (Math.abs(swayVel) > 0.7 && now - lastShakeBurst > 140) {
+          lastShakeBurst = now;
+          spawnTreeSnowShake(1.1);
+        }
+      }
+
+      function onTreePointerUp() {
+        if (!isDraggingTree) return;
+        isDraggingTree = false;
+        treeSvg.classList.remove('is-dragging');
+        if (dragMoved && Math.abs(swayTarget) > 3.5) {
+          spawnTreeSnowShake(Math.min(2.2, Math.abs(swayTarget) / 4.5));
+          if (soundEnabled) {
+            ensureAudio();
+            playNote(587.33 + Math.abs(swayTarget) * 24, 0.38, 0.03, 0);
+          }
+        }
+        swayTarget = 0;
+      }
+
+      treeSvg.addEventListener('pointerdown', onTreePointerDown);
+      window.addEventListener('pointermove', onTreePointerMove);
+      window.addEventListener('pointerup', onTreePointerUp);
+      window.addEventListener('pointercancel', onTreePointerUp);
+
+      // Gentle ambient breeze + spring physics loop
+      let breezeTick = 0;
+      function tickTreePhysics() {
+        breezeTick += 0.018;
+        const ambientBreeze = isDraggingTree ? 0 : Math.sin(breezeTick) * (0.45 + Math.abs(windValue) * 0.14);
+        const stiffness = isDraggingTree ? 0.24 : 0.095;
+        const damping = isDraggingTree ? 0.68 : 0.88;
+
+        const force = (swayTarget + ambientBreeze - swayAngle) * stiffness;
+        swayVel = (swayVel + force) * damping;
+        swayAngle += swayVel;
+
+        // Apply elastic skew + rotate anchored at trunk base (250, 470)
+        const skew = (swayAngle * -0.45).toFixed(2);
+        const rot = swayAngle.toFixed(2);
+        if (swayRig) {
+          swayRig.setAttribute('transform', `translate(250, 470) rotate(${rot}) skewX(${skew}) translate(-250, -470)`);
+        }
+
+        // Secondary lag sway for hanging envelopes!
+        if (envLayerForSway) {
+          const envLag = (-swayVel * 1.1).toFixed(2);
+          envLayerForSway.setAttribute('transform', `translate(250, 140) rotate(${envLag}) translate(-250, -140)`);
+        }
+
+        // Trigger snow shake if flicked hard via velocity impulse
+        const now = performance.now();
+        if (!isDraggingTree && Math.abs(swayVel) > 1.35 && now - lastShakeBurst > 220) {
+          lastShakeBurst = now;
+          spawnTreeSnowShake(1.0);
+        }
+
+        requestAnimationFrame(tickTreePhysics);
+      }
+
+      document.getElementById('btn-shake-tree').addEventListener('click', () => {
+        const dir = Math.random() > 0.5 ? 1 : -1;
+        impulseTree(dir * 6.2);
+        showToast('🌿 تمايلت الشجرة وتساقط الثلج الذهبي!');
+      });
+
+      // Block click-to-open if user was dragging the tree
+      treeSvg.addEventListener('click', (e) => {
+        if (dragMoved) {
+          e.stopPropagation();
+          e.preventDefault();
+          dragMoved = false;
+        }
+      }, true);
+
+      // Boot
+      window.addEventListener('resize', initSky);
+      initSky();
+      animateSky();
+      updateLiveClock();
+      setInterval(updateLiveClock, 30000);
+      renderTreeLights();
+      renderCustomDecor();
+      renderTreeEnvelopes();
+      renderAllEnvelopes();
+      renderWishes();
+      tickTreePhysics();
+    })();
+  </script>
+</body>
+</html>
